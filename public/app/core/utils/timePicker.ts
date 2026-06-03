@@ -17,7 +17,7 @@ export const getShiftedTimeRange = (direction: number, origRange: TimeRange): Ab
     to: toUtc(origRange.to),
   };
 
-  const timespan = (range.to.valueOf() - range.from.valueOf()) / 2;
+  const timespan = range.to.valueOf() - range.from.valueOf();
   let to: number, from: number;
 
   if (direction === -1) {
@@ -26,10 +26,6 @@ export const getShiftedTimeRange = (direction: number, origRange: TimeRange): Ab
   } else if (direction === 1) {
     to = range.to.valueOf() + timespan;
     from = range.from.valueOf() + timespan;
-    if (to > Date.now() && range.to.valueOf() < Date.now()) {
-      to = Date.now();
-      from = range.from.valueOf();
-    }
   } else {
     to = range.to.valueOf();
     from = range.from.valueOf();

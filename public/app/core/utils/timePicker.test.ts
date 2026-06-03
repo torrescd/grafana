@@ -23,8 +23,8 @@ describe('getShiftedTimeRange', () => {
     it('then it should return correct result', () => {
       const { range, direction } = setup({ direction: -1 });
       const expectedRange: AbsoluteTimeRange = {
-        from: toUtc('2019-01-01 07:00:00').valueOf(),
-        to: toUtc('2019-01-01 13:00:00').valueOf(),
+        from: toUtc('2019-01-01 04:00:00').valueOf(),
+        to: toUtc('2019-01-01 10:00:00').valueOf(),
       };
 
       const result = getShiftedTimeRange(direction, range);
@@ -37,13 +37,37 @@ describe('getShiftedTimeRange', () => {
     it('then it should return correct result', () => {
       const { range, direction } = setup({ direction: 1 });
       const expectedRange: AbsoluteTimeRange = {
-        from: toUtc('2019-01-01 13:00:00').valueOf(),
-        to: toUtc('2019-01-01 19:00:00').valueOf(),
+        from: toUtc('2019-01-01 16:00:00').valueOf(),
+        to: toUtc('2019-01-01 22:00:00').valueOf(),
       };
 
       const result = getShiftedTimeRange(direction, range);
 
       expect(result).toEqual(expectedRange);
+    });
+  });
+
+  describe('when shifting forward beyond now', () => {
+    it('then it should preserve the original duration', () => {
+      jest.useFakeTimers().setSystemTime(toUtc('2019-01-02 12:00:00').toDate());
+
+      const range = {
+        from: toUtc('2019-01-01 00:00:00'),
+        to: toUtc('2019-01-02 00:00:00'),
+        raw: {
+          from: 'now-1d/d',
+          to: 'now-1d/d',
+        },
+      };
+      const expectedRange: AbsoluteTimeRange = {
+        from: toUtc('2019-01-02 00:00:00').valueOf(),
+        to: toUtc('2019-01-03 00:00:00').valueOf(),
+      };
+
+      const result = getShiftedTimeRange(1, range);
+
+      expect(result).toEqual(expectedRange);
+      jest.useRealTimers();
     });
   });
 
