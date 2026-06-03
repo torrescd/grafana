@@ -1,0 +1,82 @@
+diff --git a/dist/esm/packages/scenes/src/components/SceneTimePicker.js b/dist/esm/packages/scenes/src/components/SceneTimePicker.js
+index 3be31d8b1e5e5ef4c53be08c00454d4f548b3876..6b6ef708475f4fa60f9038a1038f530d60f2946b 100644
+--- a/dist/esm/packages/scenes/src/components/SceneTimePicker.js
++++ b/dist/esm/packages/scenes/src/components/SceneTimePicker.js
+@@ -57,12 +57,12 @@ function SceneTimePickerRenderer({ model }) {
+     return null;
+   }
+   const rangesToUse = quickRanges || defaultQuickRanges;
+-  const halfSpanMs = (timeRangeState.value.to.valueOf() - timeRangeState.value.from.valueOf()) / 2;
++  const rangeSpanMs = timeRangeState.value.to.valueOf() - timeRangeState.value.from.valueOf();
+   const moveBackwardDuration = intervalToAbbreviatedDurationString({
+     start: new Date(timeRangeState.value.from.valueOf()),
+-    end: new Date(timeRangeState.value.from.valueOf() + halfSpanMs)
++    end: new Date(timeRangeState.value.from.valueOf() + rangeSpanMs)
+   });
+-  const canMoveForward = timeRangeState.value.to.valueOf() + halfSpanMs <= Date.now();
++  const canMoveForward = timeRangeState.value.to.valueOf() + rangeSpanMs <= Date.now();
+   const moveForwardDuration = canMoveForward ? moveBackwardDuration : void 0;
+   return /* @__PURE__ */ React.createElement(
+     TimeRangePicker,
+@@ -107,15 +107,15 @@ function getZoomedTimeRange(timeRange, factor) {
+ function getShiftedTimeRange(dir, timeRange, upperLimit) {
+   const oldTo = timeRange.to.valueOf();
+   const oldFrom = timeRange.from.valueOf();
+-  const halfSpan = (oldTo - oldFrom) / 2;
++  const rangeSpan = oldTo - oldFrom;
+   let fromRaw;
+   let toRaw;
+   if (dir === 0 /* Backward */) {
+-    fromRaw = oldFrom - halfSpan;
+-    toRaw = oldTo - halfSpan;
++    fromRaw = oldFrom - rangeSpan;
++    toRaw = oldTo - rangeSpan;
+   } else {
+-    fromRaw = oldFrom + halfSpan;
+-    toRaw = oldTo + halfSpan;
++    fromRaw = oldFrom + rangeSpan;
++    toRaw = oldTo + rangeSpan;
+     if (upperLimit !== void 0 && toRaw > upperLimit && oldTo < upperLimit) {
+       toRaw = upperLimit;
+       fromRaw = oldFrom;
+diff --git a/dist/index.js b/dist/index.js
+index c261ca847a48e14a5cc1b8240ade8c469a59f792..1e471c3127214997bde24d817788138cc7f6a97b 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -14476,12 +14476,12 @@ function SceneTimePickerRenderer({ model }) {
+     return null;
+   }
+   const rangesToUse = quickRanges || defaultQuickRanges;
+-  const halfSpanMs = (timeRangeState.value.to.valueOf() - timeRangeState.value.from.valueOf()) / 2;
++  const rangeSpanMs = timeRangeState.value.to.valueOf() - timeRangeState.value.from.valueOf();
+   const moveBackwardDuration = data.intervalToAbbreviatedDurationString({
+     start: new Date(timeRangeState.value.from.valueOf()),
+-    end: new Date(timeRangeState.value.from.valueOf() + halfSpanMs)
++    end: new Date(timeRangeState.value.from.valueOf() + rangeSpanMs)
+   });
+-  const canMoveForward = timeRangeState.value.to.valueOf() + halfSpanMs <= Date.now();
++  const canMoveForward = timeRangeState.value.to.valueOf() + rangeSpanMs <= Date.now();
+   const moveForwardDuration = canMoveForward ? moveBackwardDuration : void 0;
+   return /* @__PURE__ */ React__default.default.createElement(
+     ui.TimeRangePicker,
+@@ -14526,15 +14526,15 @@ function getZoomedTimeRange(timeRange, factor) {
+ function getShiftedTimeRange(dir, timeRange, upperLimit) {
+   const oldTo = timeRange.to.valueOf();
+   const oldFrom = timeRange.from.valueOf();
+-  const halfSpan = (oldTo - oldFrom) / 2;
++  const rangeSpan = oldTo - oldFrom;
+   let fromRaw;
+   let toRaw;
+   if (dir === 0 /* Backward */) {
+-    fromRaw = oldFrom - halfSpan;
+-    toRaw = oldTo - halfSpan;
++    fromRaw = oldFrom - rangeSpan;
++    toRaw = oldTo - rangeSpan;
+   } else {
+-    fromRaw = oldFrom + halfSpan;
+-    toRaw = oldTo + halfSpan;
++    fromRaw = oldFrom + rangeSpan;
++    toRaw = oldTo + rangeSpan;
+     if (upperLimit !== void 0 && toRaw > upperLimit && oldTo < upperLimit) {
+       toRaw = upperLimit;
+       fromRaw = oldFrom;
