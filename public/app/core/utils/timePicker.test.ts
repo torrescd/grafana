@@ -23,8 +23,8 @@ describe('getShiftedTimeRange', () => {
     it('then it should return correct result', () => {
       const { range, direction } = setup({ direction: -1 });
       const expectedRange: AbsoluteTimeRange = {
-        from: toUtc('2019-01-01 07:00:00').valueOf(),
-        to: toUtc('2019-01-01 13:00:00').valueOf(),
+        from: toUtc('2019-01-01 04:00:00').valueOf(),
+        to: toUtc('2019-01-01 10:00:00').valueOf(),
       };
 
       const result = getShiftedTimeRange(direction, range);
@@ -37,8 +37,8 @@ describe('getShiftedTimeRange', () => {
     it('then it should return correct result', () => {
       const { range, direction } = setup({ direction: 1 });
       const expectedRange: AbsoluteTimeRange = {
-        from: toUtc('2019-01-01 13:00:00').valueOf(),
-        to: toUtc('2019-01-01 19:00:00').valueOf(),
+        from: toUtc('2019-01-01 16:00:00').valueOf(),
+        to: toUtc('2019-01-01 22:00:00').valueOf(),
       };
 
       const result = getShiftedTimeRange(direction, range);
@@ -56,6 +56,27 @@ describe('getShiftedTimeRange', () => {
       };
 
       const result = getShiftedTimeRange(direction, range);
+
+      expect(result).toEqual(expectedRange);
+    });
+  });
+
+  describe('when called with a 24 hour range', () => {
+    it('then it should shift by a full day', () => {
+      const range: TimeRange = {
+        from: toUtc('2019-01-02 00:00:00'),
+        to: toUtc('2019-01-03 00:00:00'),
+        raw: {
+          from: '2019-01-02 00:00:00',
+          to: '2019-01-03 00:00:00',
+        },
+      };
+      const expectedRange: AbsoluteTimeRange = {
+        from: toUtc('2019-01-01 00:00:00').valueOf(),
+        to: toUtc('2019-01-02 00:00:00').valueOf(),
+      };
+
+      const result = getShiftedTimeRange(-1, range);
 
       expect(result).toEqual(expectedRange);
     });
