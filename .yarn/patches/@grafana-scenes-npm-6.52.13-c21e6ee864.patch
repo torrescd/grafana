@@ -1,5 +1,5 @@
 diff --git a/dist/esm/packages/scenes/src/components/SceneTimePicker.js b/dist/esm/packages/scenes/src/components/SceneTimePicker.js
-index 3be31d8b1e5e5ef4c53be08c00454d4f548b3876..29bfd251785b374eb033730c86c7e9a9cc389fa0 100644
+index 3be31d8b1e5e5ef4c53be08c00454d4f548b3876..ecb46d21e36bec317b14c5680a08c0ae5b764d81 100644
 --- a/dist/esm/packages/scenes/src/components/SceneTimePicker.js
 +++ b/dist/esm/packages/scenes/src/components/SceneTimePicker.js
 @@ -57,12 +57,12 @@ function SceneTimePickerRenderer({ model }) {
@@ -18,8 +18,53 @@ index 3be31d8b1e5e5ef4c53be08c00454d4f548b3876..29bfd251785b374eb033730c86c7e9a9
    const moveForwardDuration = canMoveForward ? moveBackwardDuration : void 0;
    return /* @__PURE__ */ React.createElement(
      TimeRangePicker,
-@@ -107,19 +107,15 @@ function getZoomedTimeRange(timeRange, factor) {
+@@ -104,22 +104,60 @@ function getZoomedTimeRange(timeRange, factor) {
+   const from = center - newTimespan / 2;
+   return { from: toUtc(from), to: toUtc(to), raw: { from: toUtc(from), to: toUtc(to) } };
+ }
++function getRelativeFullDayOffset(raw) {
++  if (raw === "now/d") {
++    return 0;
++  }
++  const previousDay = /^now-(\d+)d\/d$/.exec(raw);
++  if (previousDay) {
++    return Number(previousDay[1]);
++  }
++  const nextDay = /^now\+(\d+)d\/d$/.exec(raw);
++  if (nextDay) {
++    return -Number(nextDay[1]);
++  }
++  return void 0;
++}
++function formatRelativeFullDay(offset) {
++  if (offset === 0) {
++    return "now/d";
++  }
++  return offset > 0 ? `now-${offset}d/d` : `now+${Math.abs(offset)}d/d`;
++}
++function getShiftedRelativeFullDayRange(dir, timeRange) {
++  const raw = timeRange.raw;
++  if (!raw || typeof raw.from !== "string" || raw.from !== raw.to) {
++    return void 0;
++  }
++  const currentOffset = getRelativeFullDayOffset(raw.from);
++  if (currentOffset === void 0) {
++    return void 0;
++  }
++  const shiftedOffset = dir === 0 /* Backward */ ? currentOffset + 1 : currentOffset - 1;
++  const shiftedRaw = formatRelativeFullDay(shiftedOffset);
++  const shifted = toUtc(shiftedRaw);
++  return {
++    from: shifted,
++    to: shifted,
++    raw: { from: shiftedRaw, to: shiftedRaw }
++  };
++}
  function getShiftedTimeRange(dir, timeRange, upperLimit) {
++  const shiftedRelativeFullDayRange = getShiftedRelativeFullDayRange(dir, timeRange);
++  if (shiftedRelativeFullDayRange) {
++    return shiftedRelativeFullDayRange;
++  }
    const oldTo = timeRange.to.valueOf();
    const oldFrom = timeRange.from.valueOf();
 -  const halfSpan = (oldTo - oldFrom) / 2;
@@ -44,7 +89,7 @@ index 3be31d8b1e5e5ef4c53be08c00454d4f548b3876..29bfd251785b374eb033730c86c7e9a9
    const from = toUtc(fromRaw);
    const to = toUtc(toRaw);
 diff --git a/dist/index.js b/dist/index.js
-index c261ca847a48e14a5cc1b8240ade8c469a59f792..85ea3e6137bab7960f35b1b0b360030c9631d3a1 100644
+index c261ca847a48e14a5cc1b8240ade8c469a59f792..2f490ff547ad65dc226796c4c25c7841cfca249a 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -14476,12 +14476,12 @@ function SceneTimePickerRenderer({ model }) {
@@ -63,8 +108,53 @@ index c261ca847a48e14a5cc1b8240ade8c469a59f792..85ea3e6137bab7960f35b1b0b360030c
    const moveForwardDuration = canMoveForward ? moveBackwardDuration : void 0;
    return /* @__PURE__ */ React__default.default.createElement(
      ui.TimeRangePicker,
-@@ -14526,19 +14526,15 @@ function getZoomedTimeRange(timeRange, factor) {
+@@ -14523,22 +14523,60 @@ function getZoomedTimeRange(timeRange, factor) {
+   const from = center - newTimespan / 2;
+   return { from: data.toUtc(from), to: data.toUtc(to), raw: { from: data.toUtc(from), to: data.toUtc(to) } };
+ }
++function getRelativeFullDayOffset(raw) {
++  if (raw === "now/d") {
++    return 0;
++  }
++  const previousDay = /^now-(\d+)d\/d$/.exec(raw);
++  if (previousDay) {
++    return Number(previousDay[1]);
++  }
++  const nextDay = /^now\+(\d+)d\/d$/.exec(raw);
++  if (nextDay) {
++    return -Number(nextDay[1]);
++  }
++  return void 0;
++}
++function formatRelativeFullDay(offset) {
++  if (offset === 0) {
++    return "now/d";
++  }
++  return offset > 0 ? `now-${offset}d/d` : `now+${Math.abs(offset)}d/d`;
++}
++function getShiftedRelativeFullDayRange(dir, timeRange) {
++  const raw = timeRange.raw;
++  if (!raw || typeof raw.from !== "string" || raw.from !== raw.to) {
++    return void 0;
++  }
++  const currentOffset = getRelativeFullDayOffset(raw.from);
++  if (currentOffset === void 0) {
++    return void 0;
++  }
++  const shiftedOffset = dir === 0 /* Backward */ ? currentOffset + 1 : currentOffset - 1;
++  const shiftedRaw = formatRelativeFullDay(shiftedOffset);
++  const shifted = data.toUtc(shiftedRaw);
++  return {
++    from: shifted,
++    to: shifted,
++    raw: { from: shiftedRaw, to: shiftedRaw }
++  };
++}
  function getShiftedTimeRange(dir, timeRange, upperLimit) {
++  const shiftedRelativeFullDayRange = getShiftedRelativeFullDayRange(dir, timeRange);
++  if (shiftedRelativeFullDayRange) {
++    return shiftedRelativeFullDayRange;
++  }
    const oldTo = timeRange.to.valueOf();
    const oldFrom = timeRange.from.valueOf();
 -  const halfSpan = (oldTo - oldFrom) / 2;
