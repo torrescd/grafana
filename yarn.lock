@@ -4020,7 +4020,7 @@ __metadata:
 
 "@grafana/scenes@patch:@grafana/scenes@npm%3A6.52.13#~/.yarn/patches/@grafana-scenes-npm-6.52.13-c21e6ee864.patch":
   version: 6.52.13
-  resolution: "@grafana/scenes@patch:@grafana/scenes@npm%3A6.52.13#~/.yarn/patches/@grafana-scenes-npm-6.52.13-c21e6ee864.patch::version=6.52.13&hash=8c8968"
+  resolution: "@grafana/scenes@patch:@grafana/scenes@npm%3A6.52.13#~/.yarn/patches/@grafana-scenes-npm-6.52.13-c21e6ee864.patch::version=6.52.13&hash=4e6c7b"
   dependencies:
     "@floating-ui/react": "npm:^0.26.16"
     "@leeoniya/ufuzzy": "npm:^1.0.16"
@@ -4040,7 +4040,7 @@ __metadata:
     react: ^18.0.0
     react-dom: ^18.0.0
     react-router-dom: ^6.28.0
-  checksum: 10/ab2c530934151113eede4983317f157c368358b0529740270962939b411c083241def9e226dacd22b33af95f7374ce64cf14d55b70c83212a8ec5f4c74fa3fa9
+  checksum: 10/150fdf66322536f41239b522be91439dbcc0af06c499b6e467bd433fc0265aa964b0d6915a4d14a08bffb239f6527eef10d6b3bb7fe1d51e84ecb740b1aa9e2f
   languageName: node
   linkType: hard
 
